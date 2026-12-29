@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>이서준 - 소개</title>
+    <!-- Tailwind CSS 로드 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Pretendard 폰트 로드 -->
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Pretendard', '-apple-system', 'BlinkMacSystemFont', 'system-ui', 'Roboto', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+</head>
+<!-- 순백색 배경, 정중앙 정렬, 스크롤바 방지 -->
+<body class="bg-white min-h-screen flex items-center justify-center p-6 overflow-x-hidden selection:bg-slate-100 selection:text-slate-900">
+
+    <!-- 메인 컨테이너: 버튼과 소개 카드를 같은 중앙 공간에 겹쳐 배치 -->
+    <main class="relative w-full max-w-md min-h-[420px] flex items-center justify-center">
+        
+        <!-- 1. 초기 '소개' 버튼 -->
+        <button 
+            id="intro-btn" 
+            type="button"
+            class="absolute px-10 py-4 bg-white text-slate-800 text-lg font-semibold rounded-full border border-slate-200/80 shadow-[0_8px_30px_rgb(0,0,0,0.06)] hover:shadow-[0_14px_35px_rgb(0,0,0,0.1)] hover:-translate-y-1 active:translate-y-0 active:scale-95 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer focus:outline-none focus:ring-2 focus:ring-slate-300 focus:ring-offset-4"
+        >
+            소개
+        </button>
+
+        <!-- 2. 가상 인물 소개 카드 (초기에는 아래쪽에 투명하게 대기) -->
+        <section 
+            id="profile-card" 
+            class="w-full bg-white rounded-3xl border border-slate-100 shadow-[0_20px_50px_rgba(0,0,0,0.05)] p-8 sm:p-10 opacity-0 translate-y-8 pointer-events-none transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]"
+            aria-hidden="true"
+        >
+            <!-- 상단 프로필 헤더 -->
+            <div class="flex items-center space-x-5 mb-7">
+                <!-- 미니멀 아바타 아이콘 -->
+                <div class="w-16 h-16 rounded-2xl bg-slate-50 border border-slate-100 flex items-center justify-center text-xl font-bold text-slate-800 shadow-sm shrink-0">
+                    SJ
+                </div>
+                <div>
+                    <h1 class="text-2xl font-bold text-slate-900 tracking-tight">이서준 <span class="text-base font-normal text-slate-400 ml-1">Lee Seojun</span></h1>
+                    <p class="text-sm font-medium text-slate-500 mt-1">프로덕트 디자이너 &amp; 프론트엔드 개발자</p>
+                </div>
+            </div>
+
+            <!-- 자기소개 문구 -->
+            <p class="text-slate-600 text-[15px] leading-relaxed mb-7">
+                사용자 경험을 중시하며 깔끔하고 직관적인 웹 인터페이스를 만듭니다.
+            </p>
+
+            <!-- 주요 기술 스택 태그 -->
+            <div class="mb-7">
+                <h2 class="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-3">Tech Stack</h2>
+                <div class="flex flex-wrap gap-2">
+                    <span class="px-3 py-1.5 bg-slate-50 text-slate-600 text-xs font-medium rounded-lg border border-slate-100">HTML/CSS</span>
+                    <span class="px-3 py-1.5 bg-slate-50 text-slate-600 text-xs font-medium rounded-lg border border-slate-100">JavaScript</span>
+                    <span class="px-3 py-1.5 bg-slate-50 text-slate-600 text-xs font-medium rounded-lg border border-slate-100">UI/UX</span>
+                    <span class="px-3 py-1.5 bg-slate-50 text-slate-600 text-xs font-medium rounded-lg border border-slate-100">React</span>
+                </div>
+            </div>
+
+            <!-- 연락처 정보 -->
+            <div class="pt-5 border-t border-slate-100 flex items-center justify-between gap-4">
+                <div class="flex flex-col space-y-2 text-sm text-slate-500">
+                    <div class="flex items-center space-x-2">
+                        <svg class="w-4 h-4 text-slate-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                        </svg>
+                        <span>hello@seojun.dev</span>
+                    </div>
+                    <a href="https://github.com/seojun-lee" target="_blank" rel="noopener noreferrer" class="flex items-center space-x-2 hover:text-slate-800 transition-colors">
+                        <svg class="w-4 h-4 text-slate-400 shrink-0" fill="currentColor" viewBox="0 0 24 24">
+                            <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+                        </svg>
+                        <span>GitHub</span>
+                    </a>
+                </div>
+
+                <!-- '돌아가기' 버튼 -->
+                <button 
+                    id="back-btn" 
+                    type="button"
+                    class="px-4 py-2 text-xs font-medium text-slate-500 bg-slate-50 hover:bg-slate-100 hover:text-slate-800 rounded-full transition-colors duration-200 cursor-pointer focus:outline-none focus:ring-2 focus:ring-slate-300 shrink-0"
+                >
+                    돌아가기
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 화면 전환 애니메이션 스크립트 -->
+    <script>
+        const introBtn = document.getElementById('intro-btn');
+        const profileCard = document.getElementById('profile-card');
+        const backBtn = document.getElementById('back-btn');
+
+        // '소개' 버튼 클릭 시: 버튼은 위로 사라지고, 카드는 아래에서 위로 등장
+        introBtn.addEventListener('click', () => {
+            // 1. 소개 버튼 위로 올라가며 투명해짐
+            introBtn.classList.add('opacity-0', '-translate-y-12', 'pointer-events-none', 'scale-95');
+
+            // 2. 약간의 시차 후 소개 카드가 부드럽게 나타남
+            setTimeout(() => {
+                profileCard.classList.remove('opacity-0', 'translate-y-8', 'pointer-events-none');
+                profileCard.classList.add('opacity-100', 'translate-y-0');
+                profileCard.setAttribute('aria-hidden', 'false');
+            }, 120);
+        });
+
+        // '돌아가기' 버튼 클릭 시: 카드는 아래로 사라지고, 소개 버튼이 원래 자리로 복귀
+        backBtn.addEventListener('click', () => {
+            // 1. 소개 카드 아래로 내려가며 투명해짐
+            profileCard.classList.remove('opacity-100', 'translate-y-0');
+            profileCard.classList.add('opacity-0', 'translate-y-8', 'pointer-events-none');
+            profileCard.setAttribute('aria-hidden', 'true');
+
+            // 2. 약간의 시차 후 초기 소개 버튼이 다시 나타남
+            setTimeout(() => {
+                introBtn.classList.remove('opacity-0', '-translate-y-12', 'pointer-events-none', 'scale-95');
+            }, 150);
+        });
+    </script>
+</body>
+</html>
